@@ -143,7 +143,30 @@ button, input { font: inherit; color: inherit; }
 /* ---------- result ---------- */
 .result { gap: 20px; }
 .card { background: var(--card); border-radius: var(--radius); overflow: hidden; box-shadow: 0 24px 50px -28px rgba(11,61,46,.45), 0 0 0 1px var(--line); }
-.card-top { padding: 24px 22px 22px; }
+.card-top { padding: 22px 22px 22px; }
+
+.photo { margin: 0; position: relative; border-bottom: 1px solid var(--line); }
+.photo-box { height: 210px; position: relative; background: #fff; overflow: hidden; }
+.photo img { width: 100%; height: 100%; object-fit: contain; padding: 14px; display: block; animation: fade .35s ease both; }
+@keyframes fade { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
+.photo figcaption {
+  position: absolute; right: 10px; bottom: 8px; padding: 3px 8px; border-radius: 999px;
+  background: rgba(255,255,255,.88); color: var(--muted); font-size: .68rem; letter-spacing: .02em;
+}
+.shimmer {
+  position: absolute; inset: 0;
+  background: linear-gradient(100deg, #eef0e8 20%, #f9faf5 40%, #eef0e8 60%) 0 0 / 220% 100%;
+  animation: shimmer 1.2s linear infinite;
+}
+@keyframes shimmer { from { background-position: 120% 0; } to { background-position: -100% 0; } }
+.placeholder {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  color: var(--green-600); font-size: .8rem; font-weight: 600; letter-spacing: .04em;
+  background: linear-gradient(160deg, #eef7df, #f7f4ea);
+  animation: fade .35s ease both;
+}
+.placeholder svg { box-sizing: content-box; padding: 22px; border-radius: 50%; background: rgba(200,241,105,.5); }
+.placeholder span { color: var(--muted); font-weight: 500; }
 .chip {
   display: inline-block; padding: 6px 12px; border-radius: 999px; margin-bottom: 14px;
   background: #e7f6d0; color: var(--green-600); font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;

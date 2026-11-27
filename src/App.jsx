@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import Scanner from './Scanner.jsx'
+import ProductPhoto from './ProductPhoto.jsx'
 import { cleanBarcode, findProduct, formatPrice } from './lookup.js'
 
 function parseHash() {
@@ -78,6 +79,7 @@ function Result({ barcode, product }) {
   return (
     <main className="screen result">
       <article className="card">
+        <ProductPhoto barcode={barcode} category={product.cat} name={product.name} />
         <div className="card-top">
           {product.cat && <span className="chip">{product.cat}</span>}
           <h2>{product.name}</h2>
