@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.vercel/
+
+# The original stock report contains purchase prices and suppliers. Never publish it.
+data-source/
+*.xls
+*.xlsx
